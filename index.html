@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mumbai Local Train Next Train Near Me: Live Countdown from the Timetable | Shyam Kotnana</title>
+    <meta name="description" content="Standing on a Mumbai local platform? Tap once to find your nearest station and see the next Western, Central, Harbour, Trans-Harbour and Port line trains with live countdowns, fast/slow and AC labels, and a moving train radar. Free, timetable-based." />
+    <link rel="canonical" href="https://shyamkotnana.com/tools/mumbai-local/" />
+    <meta name="theme-color" content="#2B0F4C" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shyam Kotnana Tools" />
+    <meta property="og:title" content="LOCAL RADAR: Mumbai local next train near me" />
+    <meta property="og:description" content="One tap: nearest station, next trains each way with countdowns, and where every local is right now. Free and timetable-based." />
+    <meta property="og:url" content="https://shyamkotnana.com/tools/mumbai-local/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LOCAL RADAR: Mumbai local next train near me" />
+    <meta name="twitter:description" content="Next Mumbai local from your station, with countdowns and a train radar. Free, timetable-based." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LOCAL RADAR: Mumbai local next train near me",
+        "url": "https://shyamkotnana.com/tools/mumbai-local/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Find the nearest Mumbai suburban railway station and the next local trains in each direction with countdowns, fast/slow and AC labels, a moving line radar and a time machine. Timetable-based, not live.",
+        "author": { "@type": "Person", "name": "Shyamkiran Kotnana", "url": "https://shyamkotnana.com/" },
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "When is the next local from Andheri?", "acceptedAnswer": { "@type": "Answer", "text": "Type Andheri in the search box or tap Find my station while you are there. The board lists the next four Western line trains towards Churchgate and towards Borivali, Virar and beyond, plus Harbour line trains towards CSMT and Goregaon, each with a countdown in minutes." } },
+          { "@type": "Question", "name": "Does this show live train location?", "acceptedAnswer": { "@type": "Answer", "text": "No. Train positions are worked out from the published timetable, not from GPS on the trains. If a train is running late, the radar will not know. Always check the platform indicator and announcements." } },
+          { "@type": "Question", "name": "What is the first local from Churchgate?", "acceptedAnswer": { "@type": "Answer", "text": "Open the Churchgate board and drag the Try another time slider to 04:00. The first rows on the board are the earliest trains of the day for the current timetable, so you always get the answer for today's day of the week." } },
+          { "@type": "Question", "name": "How do I know if a train is fast?", "acceptedAnswer": { "@type": "Answer", "text": "Every row has a FAST or SLOW sticker. Fast means the train skips two or more stations on its route. Tap a train on the radar to see exactly which stations it stops at." } },
+          { "@type": "Question", "name": "Which line goes to Panvel?", "acceptedAnswer": { "@type": "Answer", "text": "Two lines reach Panvel: the Harbour line from CSMT via Kurla and Vashi, and the Trans-Harbour line from Thane via Vashi or Turbhe." } },
+          { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, after your first visit. The page and the timetable are saved on your phone, so the board and countdowns keep working inside tunnels and dead zones. Finding your station needs GPS, which works without mobile data." } },
+          { "@type": "Question", "name": "Is my location stored?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your location is read only when you tap the button, used on your phone to find the nearest station, and never stored or sent anywhere. Favourites and your trains caught counter stay in your own browser." } }
+        ]
+      }
+    </script>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="sym-train" viewBox="0 0 240 90">
+          <rect x="22" y="72" width="200" height="6" rx="3" fill="#170B26" />
+          <path d="M14 22 Q14 10 30 10 H214 Q232 10 234 30 L236 62 Q236 70 228 70 H18 Q12 70 12 62 Z" fill="#FFF3DC" stroke="#170B26" stroke-width="4" stroke-linejoin="round" />
+          <path d="M13 50 H235 V60 H13 Z" fill="#FF3D81" stroke="#170B26" stroke-width="3" />
+          <rect x="30" y="20" width="26" height="20" rx="5" fill="#3FA9F5" stroke="#170B26" stroke-width="3" />
+          <rect x="64" y="20" width="26" height="20" rx="5" fill="#3FA9F5" stroke="#170B26" stroke-width="3" />
+          <rect x="98" y="18" width="20" height="40" rx="3" fill="#FFC93C" stroke="#170B26" stroke-width="3" />
+          <rect x="126" y="20" width="26" height="20" rx="5" fill="#3FA9F5" stroke="#170B26" stroke-width="3" />
+          <rect x="160" y="20" width="26" height="20" rx="5" fill="#3FA9F5" stroke="#170B26" stroke-width="3" />
+          <path d="M196 18 H222 Q230 20 231 34 V40 H196 Z" fill="#3FA9F5" stroke="#170B26" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="226" cy="50" r="4" fill="#FFC93C" stroke="#170B26" stroke-width="2" />
+          <path d="M100 10 L112 0 L124 10" fill="none" stroke="#170B26" stroke-width="3" stroke-linecap="round" />
+          <circle cx="46" cy="76" r="9" fill="#2B0F4C" stroke="#170B26" stroke-width="3" /><circle cx="46" cy="76" r="3" fill="#FFC93C" />
+          <circle cx="76" cy="76" r="9" fill="#2B0F4C" stroke="#170B26" stroke-width="3" /><circle cx="76" cy="76" r="3" fill="#FFC93C" />
+          <circle cx="168" cy="76" r="9" fill="#2B0F4C" stroke="#170B26" stroke-width="3" /><circle cx="168" cy="76" r="3" fill="#FFC93C" />
+          <circle cx="198" cy="76" r="9" fill="#2B0F4C" stroke="#170B26" stroke-width="3" /><circle cx="198" cy="76" r="3" fill="#FFC93C" />
+        </symbol>
+        <symbol id="sym-star" viewBox="0 0 24 24">
+          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" stroke="#170B26" stroke-width="2" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="sym-pin" viewBox="0 0 24 24">
+          <path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" stroke="#170B26" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="12" cy="9.5" r="2.6" fill="#170B26" />
+        </symbol>
+        <symbol id="sym-close" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6L6 18" stroke="#170B26" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <a class="logo-sticker" href="/tools/">SHYAM KOTNANA <span>·</span> TOOLS</a>
+      <button class="chip-btn" id="card-btn" type="button" aria-haspopup="dialog">
+        MY CARD <span class="badge-count" id="caught-badge">0</span>
+      </button>
+    </header>
+
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <div class="stars" data-speed="0.15"></div>
+        <svg class="sun" data-speed="0.35" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="sun-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFC93C" />
+              <stop offset="0.6" stop-color="#FF7A1A" />
+              <stop offset="1" stop-color="#FF3D81" />
+            </linearGradient>
+            <mask id="sun-m">
+              <rect width="200" height="200" fill="#fff" />
+              <rect y="118" width="200" height="6" fill="#000" />
+              <rect y="134" width="200" height="8" fill="#000" />
+              <rect y="152" width="200" height="10" fill="#000" />
+              <rect y="172" width="200" height="12" fill="#000" />
+            </mask>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="url(#sun-g)" mask="url(#sun-m)" />
+        </svg>
+        <svg class="cloud cloud-a" data-speed="0.25" viewBox="0 0 160 60"><path d="M20 50 Q4 50 8 36 Q12 24 28 28 Q32 10 54 14 Q68 0 88 12 Q110 6 116 26 Q140 22 148 38 Q154 50 138 50 Z" fill="#FFF3DC" stroke="#170B26" stroke-width="4" stroke-linejoin="round" /></svg>
+        <svg class="cloud cloud-b" data-speed="0.2" viewBox="0 0 160 60"><path d="M20 50 Q4 50 8 36 Q12 24 28 28 Q32 10 54 14 Q68 0 88 12 Q110 6 116 26 Q140 22 148 38 Q154 50 138 50 Z" fill="#FFC93C" stroke="#170B26" stroke-width="4" stroke-linejoin="round" /></svg>
+        <svg class="skyline" data-speed="0.12" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
+          <g fill="#5B2A86" stroke="#170B26" stroke-width="4" stroke-linejoin="round">
+            <path d="M0 220 V150 H40 V120 H70 V160 H100 V100 H130 V80 H150 V100 H170 V170 H210 V130 H250 V220 Z" />
+            <path d="M840 220 V140 H870 V90 H900 V60 H920 V90 H940 V150 H980 V110 H1010 V70 H1040 V110 H1070 V160 H1110 V120 H1150 V100 H1200 V220 Z" />
+          </g>
+          <g stroke="#170B26" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M260 176 Q600 156 940 176" stroke-width="6" />
+            <path d="M470 176 L490 60 L510 176" fill="#FF7A1A" />
+            <path d="M690 176 L710 70 L730 176" fill="#FF7A1A" />
+            <path d="M490 64 L330 172 M490 64 L380 172 M490 64 L430 174 M490 64 L560 172 M490 64 L610 170" stroke-width="2.5" />
+            <path d="M710 74 L620 170 M710 74 L660 172 M710 74 L770 172 M710 74 L830 172 M710 74 L880 174" stroke-width="2.5" />
+          </g>
+        </svg>
+        <div class="sea" data-speed="0.05"></div>
+        <svg class="palm palm-l" data-speed="0.5" viewBox="0 0 140 260">
+          <path d="M70 260 Q60 170 78 70" stroke="#170B26" stroke-width="14" fill="none" stroke-linecap="round" />
+          <path d="M70 260 Q60 170 78 70" stroke="#2B0F4C" stroke-width="8" fill="none" stroke-linecap="round" />
+          <g fill="#2B0F4C" stroke="#170B26" stroke-width="4" stroke-linejoin="round">
+            <path d="M78 70 Q40 40 4 64 Q40 52 78 76 Z" />
+            <path d="M78 70 Q110 30 138 50 Q106 50 80 78 Z" />
+            <path d="M78 70 Q60 20 30 14 Q62 36 74 76 Z" />
+            <path d="M78 70 Q100 8 128 10 Q96 30 82 76 Z" />
+            <path d="M78 72 Q120 76 132 108 Q104 86 78 80 Z" />
+          </g>
+        </svg>
+        <svg class="palm palm-r" data-speed="0.6" viewBox="0 0 140 260">
+          <path d="M70 260 Q84 170 62 70" stroke="#170B26" stroke-width="14" fill="none" stroke-linecap="round" />
+          <path d="M70 260 Q84 170 62 70" stroke="#2B0F4C" stroke-width="8" fill="none" stroke-linecap="round" />
+          <g fill="#2B0F4C" stroke="#170B26" stroke-width="4" stroke-linejoin="round">
+            <path d="M62 70 Q100 40 136 64 Q100 52 62 76 Z" />
+            <path d="M62 70 Q30 30 2 50 Q34 50 60 78 Z" />
+            <path d="M62 70 Q80 20 110 14 Q78 36 66 76 Z" />
+            <path d="M62 70 Q40 8 12 10 Q44 30 58 76 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="track"></div>
+        <div id="hero-3d" class="hero-3d"></div>
+        <svg class="hero-train-fallback" id="hero-train-fallback"><use href="#sym-train" /></svg>
+      </div>
+
+      <div class="hero-copy">
+        <p class="kicker sticker tilt-l">Mumbai local · next train near me</p>
+        <h1 id="hero-title" class="mega">NEXT LOCAL?</h1>
+        <p class="lede">Tap the big button. We find your station and count down the next trains.</p>
+
+        <button class="arcade-btn" id="find-btn" type="button">
+          <svg class="btn-ico" aria-hidden="true"><use href="#sym-pin" /></svg>
+          FIND MY STATION
+        </button>
+
+        <div class="search" role="search">
+          <label for="search" class="search-label">or type a station</label>
+          <div class="search-box">
+            <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Andheri, Dadar, CSMT..." aria-controls="search-results" aria-autocomplete="list" />
+          </div>
+          <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+        </div>
+
+        <div id="fav-chips" class="fav-chips" hidden></div>
+        <div id="hero-status" class="hero-status" aria-live="polite"></div>
+
+        <button class="ghost-btn" id="ontrain-btn" type="button">
+          I'M ON A TRAIN <span class="beta-sticker">BETA</span>
+        </button>
+      </div>
+    </section>
+
+    <main id="main">
+      <div id="selftest-sticker" class="selftest-sticker" hidden></div>
+
+      <section id="station-view" class="station-view" hidden aria-live="polite">
+        <div class="board-shell paper">
+          <div class="board-head">
+            <div class="board-title">
+              <p class="eyebrow">Platform board</p>
+              <h2 id="station-name" class="station-name">STATION</h2>
+              <div id="station-lines" class="station-lines"></div>
+              <p id="station-dist" class="station-dist"></p>
+            </div>
+            <div class="board-actions">
+              <button class="icon-btn" id="fav-btn" type="button" aria-pressed="false" aria-label="Save as favourite">
+                <svg aria-hidden="true"><use href="#sym-star" /></svg>
+              </button>
+              <button class="chip-btn small" id="change-btn" type="button">CHANGE</button>
+            </div>
+          </div>
+          <div id="near-alts" class="near-alts" hidden></div>
+
+          <div class="board-controls">
+            <div id="line-seg" class="segmented" role="tablist" aria-label="Choose line"></div>
+            <label class="toggle">
+              <input type="checkbox" id="fast-toggle" />
+              <span class="toggle-track"><span class="toggle-knob"></span></span>
+              Fast only
+            </label>
+          </div>
+
+          <div id="machine-banner" class="machine-banner" hidden></div>
+          <div id="board" class="board"></div>
+
+          <aside class="trust-sticker" id="trust">
+            <strong>Timetable-based, not live.</strong> Trains can run late or be cancelled. Check station displays or the RailOne app.
+            <span id="trust-meta" class="trust-meta"></span>
+          </aside>
+        </div>
+
+        <section class="radar-shell" aria-labelledby="radar-title">
+          <div class="radar-head">
+            <h2 id="radar-title" class="section-title">WHERE'S MY TRAIN?</h2>
+            <p class="hint">Every local on the line, gliding along in real time. Tap one.</p>
+          </div>
+          <div id="radar-line-seg" class="segmented small" role="tablist" aria-label="Radar line"></div>
+          <div id="radar-dir" class="segmented small" role="tablist" aria-label="Direction"></div>
+          <div class="radar-wrap">
+            <div class="radar-scroll" id="radar-scroll" data-lenis-prevent>
+              <div class="radar-track" id="radar-track"></div>
+            </div>
+            <aside class="next-sticker" id="next-sticker"></aside>
+          </div>
+          <p class="radar-count" id="radar-count"></p>
+        </section>
+
+        <section class="machine-shell paper" aria-labelledby="machine-title">
+          <h2 id="machine-title" class="section-title small">TIME MACHINE</h2>
+          <p class="hint">Try another time. Drag and watch every train replay.</p>
+          <div class="machine-readout"><span id="machine-time" class="machine-time">--:--</span><span id="machine-state" class="machine-state">LIVE</span></div>
+          <input type="range" id="machine-range" min="240" max="1500" step="1" value="540" aria-label="Try another time" />
+          <div class="machine-scale" aria-hidden="true"><span>04:00</span><span>10:00</span><span>16:00</span><span>22:00</span><span>01:00</span></div>
+          <div class="machine-chips">
+            <button class="chip-btn small" type="button" data-machine="540">Morning rush 9:00</button>
+            <button class="chip-btn small" type="button" data-machine="1110">Evening rush 18:30</button>
+            <button class="chip-btn small" type="button" data-machine="1470">Last trains 00:30</button>
+            <button class="chip-btn small" type="button" id="machine-play">PLAY</button>
+            <button class="chip-btn small lagoon" type="button" id="machine-now">Back to now</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-inner">
+          <h2 id="story-title" class="section-title light">ON THE PLATFORM IN 3 TAPS</h2>
+          <div class="story-steps">
+            <article class="story-step comic">
+              <span class="step-num">1</span>
+              <h3>Tap FIND MY STATION</h3>
+              <p>Your phone's GPS picks the nearest station and tells you how many minutes it is on foot. Inside the station? It is usually right on top.</p>
+            </article>
+            <article class="story-step comic">
+              <span class="step-num">2</span>
+              <h3>Read the board</h3>
+              <p>Each line and direction gets its own block with the next four trains. The big number is minutes to go. NOW means it should be at the platform.</p>
+            </article>
+            <article class="story-step comic">
+              <span class="step-num">3</span>
+              <h3>Watch the radar</h3>
+              <p>See where every local on your line should be right now, which one reaches you next and what is standing at the next station.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title" class="section-title">THE COMMUTER'S COMIC GUIDE</h2>
+        <div class="comic-grid">
+          <article class="comic panel-mango" data-pop>
+            <h3>How to use it on the platform</h3>
+            <p>Open the page, tap the big orange button and allow location once. LOCAL RADAR finds the closest of Mumbai's suburban stations and shows a platform board for it. If you are standing between two stations, it offers the next closest ones too, so you can switch with one tap. No GPS signal under that concrete roof? Just type the station name. The search is forgiving: "vt", "cst" and "Victoria Terminus" all find CSMT, "Bombay Central" finds Mumbai Central, and you can skip apostrophes, spaces and the word "Road".</p>
+          </article>
+          <article class="comic panel-cream" data-pop>
+            <h3>Fast vs slow locals</h3>
+            <p>A slow local stops at every station on its route. A fast local skips stations, usually two or more in a row, and saves you serious time on long trips like Churchgate to Borivali or CSMT to Thane. Every row carries a FAST or SLOW sticker. Before you jump on a fast, tap it on the radar to check that it actually stops at your station, because fast trains often run on different platforms too.</p>
+          </article>
+          <article class="comic panel-lagoon" data-pop>
+            <h3>AC locals</h3>
+            <p>Air-conditioned locals run on the Western and Central lines on regular slots through the day. They need a separate AC ticket or AC pass, and a normal first or second class pass is not enough. On the board, AC trains wear a blue AC sticker, so you can wait for one or avoid it depending on your ticket.</p>
+          </article>
+          <article class="comic panel-flamingo" data-pop>
+            <h3>How to read the direction</h3>
+            <p>Mumbai thinks in two directions: towards town and away from it. On Western, towards town means "Towards Churchgate". On Central and Harbour it means "Towards CSMT", and on Trans-Harbour it means "Towards Thane". The other block on the board is labelled with the real destinations of the next trains, like "Towards Virar, Borivali, Dahanu Road", so you always know where the train is headed.</p>
+          </article>
+          <article class="comic panel-cream wide" data-pop>
+            <h3>The 5 lines and their termini</h3>
+            <ul class="line-list">
+              <li><span class="line-dot" style="--c:#EF4A27"></span><strong>Western</strong> Churchgate to Virar, with some trains on to Dahanu Road.</li>
+              <li><span class="line-dot" style="--c:#34B556"></span><strong>Central</strong> CSMT to Kalyan, then splitting to Kasara on one side and Karjat and Khopoli on the other.</li>
+              <li><span class="line-dot" style="--c:#5664AE"></span><strong>Harbour</strong> CSMT to Panvel via Kurla and Vashi, and CSMT to Goregaon via Bandra and Andheri.</li>
+              <li><span class="line-dot" style="--c:#EBAB27"></span><strong>Trans-Harbour</strong> Thane to Vashi and Panvel through the Navi Mumbai business belt.</li>
+              <li><span class="line-dot" style="--c:#F06291"></span><strong>Port</strong> Nerul and CBD Belapur to Uran, the newest corridor.</li>
+            </ul>
+          </article>
+          <article class="comic panel-sky" data-pop>
+            <h3>Why it is not live</h3>
+            <p>The trains themselves do not share their GPS with the public, so this tool reads the official timetable and works out where each train should be minute by minute. On a normal day that is close. During rain, block days or a signal failure, real trains can be late, cancelled or short-terminated. Treat the countdown as a smart guide and trust the platform indicator over everything else.</p>
+          </article>
+          <article class="comic panel-mango" data-pop>
+            <h3>Tips for rush hour</h3>
+            <p>Between 8 and 11 in the morning and 5:30 to 9 in the evening, the first train is not always the best one. A train that starts from your station, or one heading only a few stations further, is often emptier. Check the radar for a train standing at the previous station, stand where the ladies, general or first class coach will stop, and keep your phone away from the door. Use the time machine to plan tomorrow's commute tonight.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section-title">FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" data-pop>
+            <summary>When is the next local from Andheri?</summary>
+            <p>Type Andheri in the search box or tap Find my station while you are there. The board lists the next four Western line trains towards Churchgate and towards Borivali, Virar and beyond, plus Harbour line trains towards CSMT and Goregaon, each with a countdown in minutes.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>Does this show live train location?</summary>
+            <p>No. Train positions are worked out from the published timetable, not from GPS on the trains. If a train is running late, the radar will not know. Always check the platform indicator and announcements.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>What is the first local from Churchgate?</summary>
+            <p>Open the Churchgate board and drag the Try another time slider to 04:00. The first rows on the board are the earliest trains of the day for the current timetable, so you always get the answer for today's day of the week.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>How do I know if a train is fast?</summary>
+            <p>Every row has a FAST or SLOW sticker. Fast means the train skips two or more stations on its route. Tap a train on the radar to see exactly which stations it stops at.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>Which line goes to Panvel?</summary>
+            <p>Two lines reach Panvel: the Harbour line from CSMT via Kurla and Vashi, and the Trans-Harbour line from Thane via Vashi or Turbhe.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>Does it work offline?</summary>
+            <p>Yes, after your first visit. The page and the timetable are saved on your phone, so the board and countdowns keep working inside tunnels and dead zones. Finding your station needs GPS, which works without mobile data.</p>
+          </details>
+          <details class="faq-item" data-pop>
+            <summary>Is my location stored?</summary>
+            <p>No. Your location is read only when you tap the button, used on your phone to find the nearest station, and never stored or sent anywhere. Favourites and your trains caught counter stay in your own browser.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Shyamkiran Kotnana · Free and open source (MIT)</p>
+      <nav><a href="/">Home</a><a href="/tools/">All tools</a></nav>
+    </footer>
+
+    <dialog id="train-modal" class="modal" aria-labelledby="train-modal-title">
+      <div class="modal-card" data-lenis-prevent>
+        <button class="icon-btn modal-close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#sym-close" /></svg></button>
+        <div id="train-modal-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="card-modal" class="modal" aria-labelledby="card-title">
+      <div class="modal-card" data-lenis-prevent>
+        <button class="icon-btn modal-close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#sym-close" /></svg></button>
+        <div id="card-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="ontrain-modal" class="modal" aria-labelledby="ontrain-title">
+      <div class="modal-card" data-lenis-prevent>
+        <button class="icon-btn modal-close" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#sym-close" /></svg></button>
+        <p class="eyebrow">BETA</p>
+        <h2 id="ontrain-title" class="section-title small">I'M ON A TRAIN</h2>
+        <p class="honest-note">A guess from your GPS and the timetable, not live tracking.</p>
+        <div id="ontrain-body"></div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
