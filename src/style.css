@@ -452,13 +452,17 @@ main { position: relative; }
 }
 .board-shell { padding: 16px; position: relative; overflow: hidden; }
 .board-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.board-title { min-width: 0; }
+.board-title { flex: 1 1 0; min-width: 0; }
 .station-name {
   font-size: clamp(36px, 9vw, 88px);
   color: var(--sunset);
   text-shadow: 3px 3px 0 var(--mango), 6px 6px 0 var(--ink);
   -webkit-text-stroke: 2px var(--ink);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  line-height: 1.2;
+  padding-right: 6px;
 }
 .station-lines { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .line-badge {
@@ -655,7 +659,7 @@ main { position: relative; }
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
-.radar-track { position: relative; height: 236px; color: var(--ink); }
+.radar-track { position: relative; height: 260px; color: var(--ink); }
 .radar-rail { position: absolute; top: 148px; height: 10px; background: var(--c); border: 3px solid var(--ink); border-radius: 8px; }
 .radar-stn { position: absolute; top: 140px; width: 0; }
 .radar-stn .dot {
@@ -676,10 +680,10 @@ main { position: relative; }
   font-weight: 700;
 }
 .radar-stn.you .dot { background: var(--flamingo); width: 30px; height: 30px; left: -15px; top: -4px; box-shadow: 0 0 0 4px var(--mango); }
-.radar-stn.you .lbl { color: var(--flamingo); font-size: 14px; }
+.radar-stn.you .lbl { color: var(--flamingo); font-size: 14px; top: 60px; }
 .radar-stn.next .dot { background: var(--mango); }
 .you-flag {
-  position: absolute; top: 180px; left: 0;
+  position: absolute; top: 175px; left: 0; z-index: 1;
   transform: translateX(-50%) rotate(-4deg);
   font-family: var(--display); font-size: 11px;
   background: var(--flamingo); color: var(--cream);
@@ -1049,6 +1053,11 @@ input[type='range']::-moz-range-thumb {
   .comic-grid { grid-template-columns: repeat(3, 1fr); }
   .comic.wide { grid-column: span 3; }
   .hero-copy { margin-bottom: 240px; }
+}
+@media (max-width: 560px) {
+  .board-head { flex-direction: column; gap: 8px; }
+  .board-title { flex: none; width: 100%; }
+  .board-actions { order: -1; flex-direction: row; align-self: flex-end; align-items: center; }
 }
 @media (max-width: 400px) {
   .dep-row { grid-template-columns: 76px 1fr; }

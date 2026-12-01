@@ -68,15 +68,15 @@ export function initMotion() {
 
 export function slideInBoard() {
   if (reducedMotion) return;
-  gsap.fromTo('.board-shell', { xPercent: 105, rotation: 2 }, { xPercent: 0, rotation: 0, duration: 0.75, ease: 'power3.out' });
-  gsap.from('.board .dep-row', { x: 80, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'back.out(1.4)', delay: 0.35 });
-  gsap.from('.station-lines .line-badge', { scale: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(3)', delay: 0.5 });
-  gsap.from(['.radar-shell', '.machine-shell'], { y: 60, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', delay: 0.4 });
+  gsap.fromTo('.board-shell', { xPercent: 105, rotation: 2 }, { xPercent: 0, rotation: 0, duration: 0.75, ease: 'power3.out', overwrite: true });
+  gsap.fromTo('.board .dep-row', { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'back.out(1.4)', delay: 0.35, overwrite: true });
+  gsap.fromTo('.station-lines .line-badge', { scale: 0 }, { scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(3)', delay: 0.5, overwrite: true });
+  gsap.fromTo(['.radar-shell', '.machine-shell'], { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out', delay: 0.4, overwrite: true });
 }
 
 export function popRows() {
   if (reducedMotion) return;
-  gsap.from('.board .dep-row', { x: 40, opacity: 0, duration: 0.35, stagger: 0.03, ease: 'power2.out' });
+  gsap.fromTo('.board .dep-row', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.03, ease: 'power2.out', overwrite: true });
 }
 
 export function refreshScroll() {

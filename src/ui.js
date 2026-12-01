@@ -131,3 +131,22 @@ export function scrollToEl(el, lenis) {
   if (lenis) lenis.scrollTo(el, { offset: -12, duration: 1.1 });
   else el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
 }
+
+export function fitText(el, min = 28) {
+  if (!el.clientWidth) return;
+  const fits = () => el.scrollWidth <= el.clientWidth;
+  const shrink = () => {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (!fits() && size > min) {
+      size = Math.max(min, size - 2);
+      el.style.fontSize = `${size}px`;
+    }
+  };
+  el.style.whiteSpace = 'nowrap';
+  shrink();
+  if (fits()) return;
+  // Still too long at the minimum: allow wrapping between words, never inside one.
+  el.style.whiteSpace = '';
+  shrink();
+}

@@ -8,7 +8,7 @@ import { createTimeMachine } from './timemachine.js';
 import { createOnTrain } from './ontrain.js';
 import { createGame } from './game.js';
 import { initMotion, slideInBoard, popRows, refreshScroll } from './motion.js';
-import { $, esc, lineStyle, reducedMotion, initButtonSquash, initModals, openModal, scrollToEl, toast } from './ui.js';
+import { $, esc, lineStyle, reducedMotion, initButtonSquash, initModals, openModal, scrollToEl, toast, fitText } from './ui.js';
 
 const params = new URLSearchParams(location.search);
 const frozen = clockFromIso(params.get('at'));
@@ -147,6 +147,7 @@ function buildApp(data) {
 
     $('#station-view').hidden = false;
     $('#station-name').textContent = shortName(name);
+    fitText($('#station-name'));
     $('#station-lines').innerHTML = group.lines.map((c) => `<span class="line-badge" style="${lineStyle(data.lines[c])}">${esc(data.lines[c].name)}</span>`).join('');
     const dist = $('#station-dist');
     if (gps) {
@@ -238,6 +239,14 @@ function buildApp(data) {
     openModal($('#ontrain-modal'), lenis);
     ontrain.start();
   });
+
+  let fitTimer = 0;
+  const refit = () => view.station && fitText($('#station-name'));
+  window.addEventListener('resize', () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(refit, 150);
+  });
+  document.fonts?.ready.then(refit);
 
   setInterval(() => {
     machine.paint();
